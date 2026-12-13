@@ -1,5 +1,16 @@
+function normalizeApiBaseUrl(rawValue?: string): string {
+  const fallback = 'http://127.0.0.1:8000/api/v1'
+  if (!rawValue) return fallback
+  let clean = rawValue.trim().replace(/^['"]|['"]$/g, '')
+  const markdownLinkMatch = clean.match(/^\[[^\]]*\]\(([^)]+)\)$/)
+  if (markdownLinkMatch?.[1]) {
+    clean = markdownLinkMatch[1].trim()
+  }
+  return (clean || fallback).replace(/\/+$/, '')
+}
+
 export const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE !== 'false'
-export const API_BASE_URL = (import.meta.env.VITE_API_URL || 'http://127.0.0.1:8000/api/v1').replace(/\/+$/, '')
+export const API_BASE_URL = normalizeApiBaseUrl(import.meta.env.VITE_API_URL)
 
 export const API_ORIGIN = (() => {
   try {

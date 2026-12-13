@@ -128,6 +128,10 @@ async function request<T>(path: string, init: RequestInit = {}): Promise<T> {
     throw new ApiError(formatApiErrorDetail(payload, response.status), response.status)
   }
 
+  if (contentType.includes('text/html')) {
+    throw new ApiError('La respuesta del servidor devolvió HTML en lugar de JSON. Verifica VITE_API_URL.', response.status)
+  }
+
   return payload as T
 }
 
